@@ -71,11 +71,13 @@ fi
 # Шаг 4: Генерация REALITY ключей
 echo "[4/8] Генерация REALITY ключей..."
 REALITY_OUTPUT=$($XRAY_BIN x25519)
-PRIVATE_KEY=$(echo "$REALITY_OUTPUT" | grep -i "Private" | awk '{print $3}')
-PUBLIC_KEY=$(echo "$REALITY_OUTPUT" | grep -i "Public" | awk '{print $3}')
+PRIVATE_KEY=$(echo "$REALITY_OUTPUT" | grep -i "PrivateKey" | awk '{print $2}' | tr -d ':')
+PUBLIC_KEY=$(echo "$REALITY_OUTPUT" | grep -i "Password" | awk '{print $2}' | tr -d ':')
 
 if [ -z "$PRIVATE_KEY" ] || [ -z "$PUBLIC_KEY" ]; then
     echo "Ошибка: не удалось сгенерировать REALITY ключи"
+    echo "Вывод xray x25519:"
+    echo "$REALITY_OUTPUT"
     exit 1
 fi
 
